@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BE:PLAY — Unofficial BE:FIRST Fan Streaming Hub</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F171E',
+            slateCard: '#1A242F',
+            slateHover: '#22303F',
+            primeBlue: '#00A8E1',
+            primeGlow: '#38BDF8',
+            textPrimary: '#FFFFFF',
+            textSecondary: '#CBD5E1'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', '"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-navy: #0F171E;
+      --bg-card: #1A242F;
+      --accent-blue: #00A8E1;
+    }
+
+    body {
+      background-color: #0F171E;
+      color: #FFFFFF;
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Prime Video Card Hover Zoom & Border Glow */
+    .prime-card {
+      background-color: #1A242F;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .prime-card:hover {
+      transform: translateY(-4px) scale(1.025);
+      border-color: #00A8E1;
+      box-shadow: 0 12px 30px -8px rgba(0, 168, 225, 0.32);
+    }
+
+    /* Hide scrollbars on horizontal carousels while keeping scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Splash Screen Fade Transition */
+    #splash-screen {
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+    #splash-screen.splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Subtle animated glow for BE:PLAY intro */
+    .beplay-glow {
+      text-shadow: 0 0 28px rgba(0, 168, 225, 0.55), 0 0 64px rgba(0, 168, 225, 0.22);
+    }
+
+    /* Active nav underline */
+    .nav-link.active {
+      color: #FFFFFF;
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #00A8E1;
+      box-shadow: 0 0 12px #00A8E1;
+    }
+  </style>
+</head>
+<body class="bg-[#0F171E] text-white antialiased selection:bg-[#00A8E1]/30 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. SPLASH SCREEN (INTRO)                                              -->
+  <!-- ===================================================================== -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0F171E] px-4 text-center overflow-hidden">
+    <!-- Ambient Prime Blue Radial Glow -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,168,225,0.18)_0%,rgba(15,23,30,0.92)_58%,#0F171E_100%)]"></div>
+
+    <div class="relative z-10 flex max-w-2xl flex-col items-center gap-6">
+      <!-- Optional Reference Visual with Styled Fallback -->
+      <div class="w-full max-w-md overflow-hidden rounded-2xl border border-[#00A8E1]/35 bg-[#1A242F]/80 shadow-2xl">
+        <img
+          src="https://drive.google.com/uc?export=view&id=1ijNh8T3G2fSXzggj8Z6lo7wG2U-Vsvyu"
+          alt="BE:PLAY Splash Reference"
+          class="h-40 w-full object-cover opacity-80"
+          onerror="this.parentElement.classList.add('hidden'); document.getElementById('splash-badge-fallback').classList.remove('hidden');"
+        />
+        <div id="splash-badge-fallback" class="hidden flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold tracking-widest text-[#00A8E1] uppercase">
+          <span>BMSG / B-ME</span>
+          <span class="text-slate-500">•</span>
+          <span>6 MEMBERS</span>
+          <span class="text-slate-500">•</span>
+          <span>BESTY ARCHIVE</span>
+        </div>
+      </div>
+
+      <!-- Clickable BE:PLAY Typography -->
+      <button
+        id="enter-hub-btn"
+        type="button"
+        class="group relative cursor-pointer rounded-2xl px-6 py-3 focus:outline-none focus:ring-2 focus:ring-[#00A8E1]"
+        aria-label="Masuk ke BE:PLAY Hub"
+      >
+        <div class="font-display beplay-glow text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-white transition-transform duration-300 group-hover:scale-105">
+          BE<span class="text-[#00A8E1]">:</span>PLAY
+        </div>
+        <div class="mx-auto mt-3 h-1 w-28 rounded-full bg-gradient-to-r from-transparent via-[#00A8E1] to-transparent transition-all duration-300 group-hover:w-48"></div>
+      </button>
+
+      <p class="text-xs sm:text-sm font-semibold tracking-[0.24em] text-[#CBD5E1] uppercase">
+        BESTY STREAMING HUB &bull; <span class="text-[#00A8E1]">CLICK TO ENTER</span>
+      </p>
+
+      <a
+        href="https://drive.google.com/file/d/1ijNh8T3G2fSXzggj8Z6lo7wG2U-Vsvyu/view?usp=drivesdk"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs text-[#CBD5E1]/70 underline decoration-[#00A8E1]/50 underline-offset-4 hover:text-[#00A8E1]"
+      >
+        Lihat Referensi Visual Intro (Google Drive)
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TOP NAVBAR                                                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0F171E]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-8">
+      <!-- Logo + Re-enter Splash -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="font-display flex items-center gap-1 text-2xl font-extrabold tracking-tight text-white hover:opacity-90"
+        >
+          BE<span class="text-[#00A8E1]">:</span>PLAY
+        </button>
+        <button
+          type="button"
+          onclick="reenterSplash()"
+          class="rounded-full border border-[#00A8E1]/40 bg-[#1A242F] px-2.5 py-1 text-[11px] font-medium text-[#CBD5E1] transition hover:border-[#00A8E1] hover:text-white"
+          title="Putar ulang layar intro"
+        >
+          Intro
+        </button>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-[#CBD5E1]" aria-label="Navigasi Utama">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link active hover:text-white">Home</button>
+        <button type="button" data-nav="profiles" onclick="navigateTo('profiles')" class="nav-link hover:text-white">Profiles</button>
+        <button type="button" data-nav="mvs" onclick="navigateTo('mvs')" class="nav-link hover:text-white">Music Videos</button>
+        <button type="button" data-nav="the-first" onclick="navigateTo('the-first')" class="nav-link hover:text-white">THE FIRST</button>
+        <button type="button" data-nav="vlogs" onclick="navigateTo('vlogs')" class="nav-link hover:text-white">Vlogs &amp; Variety</button>
+        <button type="button" data-nav="moments" onclick="navigateTo('moments')" class="nav-link hover:text-white">Moments</button>
+        <button type="button" data-nav="discography" onclick="navigateTo('discography')" class="nav-link hover:text-white">Discography</button>
+        <button type="button" data-nav="quizzes" onclick="navigateTo('quizzes')" class="nav-link hover:text-white">Quizzes</button>
+      </nav>
+
+      <!-- Search + My List + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5">
+        <div class="relative">
+          <input
+            id="global-search"
+            type="search"
+            placeholder="Cari MV, vlog, era..."
+            oninput="handleSearch(this.value)"
+            class="w-36 sm:w-52 rounded-full border border-white/15 bg-[#1A242F] py-1.5 pl-3.5 pr-8 text-xs sm:text-sm text-white placeholder-slate-400 focus:border-[#00A8E1] focus:outline-none"
+          />
+          <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">&#128269;</span>
+        </div>
+
+        <button
+          type="button"
+          onclick="openMyListDrawer()"
+          class="flex items-center gap-1.5 rounded-full border border-[#00A8E1]/50 bg-[#1A242F] px-3 py-1.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-[#00A8E1] hover:text-[#0F171E]"
+        >
+          <span>My List</span>
+          <span id="mylist-badge" class="rounded-full bg-[#00A8E1] px-1.5 py-0.5 text-[11px] font-bold text-[#0F171E]">0</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="xl:hidden rounded-lg border border-white/15 bg-[#1A242F] px-3 py-1.5 text-sm font-semibold text-white hover:border-[#00A8E1]"
+          aria-label="Buka menu navigasi"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/10 bg-[#0F171E] px-4 py-3">
+      <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium text-[#CBD5E1]">
+        <button type="button" onclick="navigateTo('home'); toggleMobileMenu(false);" class="rounded-lg bg-[#1A242F] px-3 py-1.5 hover:text-white">Home</button>
+        <button type="button" onclick="navigateTo('profiles'); toggleMobileMenu(false);" class="rounded-lg bg-[#1A242F] px-3 py-1.5 hover:text-white">Profiles</button>
+        <button type="button" onclick="navigateTo('mvs'); toggleMobileMenu(false);" class="rounded-lg bg-[#1A242F] px-3 py-1.5 hover:text-white">Music Videos</button>
+        <button type="button" onclick="navigateTo('the-first'); toggleMobileMenu(false);" class="rounded-lg bg-[#1A242F] px-3 py-1.5 hover:text-white">THE FIRST</button>
+        <button type="button" onclick="navigateTo('vlogs'); toggleMobileMenu(false);" class="rounded-lg bg-[#1A242F] px-3 py-1.5 hover:text-white">Vlogs &amp; Variety</button>
+        <button type="button" onclick="navigateTo('moments'); toggleMobileMenu(false);" class="rounded-lg bg-[#1A242F] px-3 py-1.5 hover:text-white">Moments</button>
+        <button type="button" onclick="navigateTo('discography'); toggleMobileMenu(false);" class="rounded-lg bg-[#1A242F] px-3 py-1.5 hover:text-white">Discography</button>
+        <button type="button" onclick="navigateTo('quizzes'); toggleMobileMenu(false);" class="rounded-lg bg-[#1A242F] px-3 py-1.5 hover:text-white">Quizzes</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Search Results Bar (shown only when searching) -->
+  <section id="search-results-section" class="hidden mx-auto max-w-[1440px] px-4 pt-6 lg:px-8">
+    <div class="rounded-2xl border border-[#00A8E1]/40 bg-[#1A242F] p-5">
+      <div class="mb-4 flex items-center justify-between gap-4">
+        <h2 class="font-display text-lg font-bold text-white">
+          Hasil Pencarian: <span id="search-query-label" class="text-[#00A8E1]"></span>
+        </h2>
+        <button type="button" onclick="clearSearch()" class="rounded-lg bg-white/10 px-3 py-1 text-xs font-semibold hover:bg-white/20">
+          Bersihkan
+        </button>
+      </div>
+      <div id="search-results-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="mx-auto max-w-[1440px] space-y-14 px-4 pb-20 pt-6 lg:px-8">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 3. HOME HUB (HERO + OVERVIEW + CAROUSELS)                           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-home" class="space-y-12">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#162638] via-[#1A242F] to-[#0F171E] p-6 sm:p-10 lg:p-14 shadow-2xl">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#00A8E1]/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#00A8E1]/10 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="rounded-md bg-[#00A8E1] px-2.5 py-1 text-[#0F171E] font-bold">SPOTLIGHT</span>
+            <span class="rounded-md border border-white/20 bg-white/5 px-2.5 py-1 text-[#CBD5E1]">2026</span>
+            <span class="rounded-md border border-white/20 bg-white/5 px-2.5 py-1 text-[#CBD5E1]">6 Members</span>
+            <span class="rounded-md border border-white/20 bg-white/5 px-2.5 py-1 text-[#CBD5E1]">4K Ultra HD</span>
+            <span class="rounded-md border border-[#00A8E1]/40 bg-[#00A8E1]/10 px-2.5 py-1 text-[#38BDF8]">Fan-Made</span>
+          </div>
+
+          <h1 id="hero-title" class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+            Dance on Christmas
+          </h1>
+
+          <p id="hero-desc" class="text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
+            Single digital penuh perayaan dari BE:FIRST (November 2026) yang menutup tahun bersejarah bersama BESTY—dari showcase global WATCH ME hingga panggung stadion.
+          </p>
+
+          <!-- Spotlight Switcher -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-medium text-slate-400 mr-1">Ganti Spotlight:</span>
+            <button type="button" data-hero="christmas" onclick="setHeroSpotlight('christmas')" class="hero-switch rounded-full border border-[#00A8E1] bg-[#00A8E1]/20 px-3 py-1 text-xs font-semibold text-white">
+              Dance on Christmas
+            </button>
+            <button type="button" data-hero="watchme" onclick="setHeroSpotlight('watchme')" class="hero-switch rounded-full border border-white/15 bg-[#0F171E]/70 px-3 py-1 text-xs font-semibold text-[#CBD5E1] hover:border-[#00A8E1]">
+              WATCH ME feat. BIA
+            </button>
+            <button type="button" data-hero="be4u" onclick="setHeroSpotlight('be4u')" class="hero-switch rounded-full border border-white/15 bg-[#0F171E]/70 px-3 py-1 text-xs font-semibold text-[#CBD5E1] hover:border-[#00A8E1]">
+              BE:4U Album
+            </button>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              id="hero-watch-btn"
+              type="button"
+              class="flex items-center gap-2 rounded-xl bg-[#00A8E1] px-6 py-3 text-sm font-bold text-[#0F171E] shadow-lg shadow-[#00A8E1]/30 transition hover:bg-[#38BDF8]"
+            >
+              <span>&#9654; Watch Now</span>
+            </button>
+
+            <button
+              id="hero-mylist-btn"
+              type="button"
+              class="flex items-center gap-2 rounded-xl border border-white/25 bg-[#1A242F]/90 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#00A8E1]"
+            >
+              <span>+ My List</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="navigateTo('quizzes')"
+              class="flex items-center gap-2 rounded-xl border border-[#00A8E1]/50 bg-[#0F171E]/80 px-5 py-3 text-sm font-semibold text-[#38BDF8] transition hover:bg-[#00A8E1]/15"
+            >
+              <span>&#10024; Play BE:QUIZ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group Overview Card & 2026 Milestones -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="lg:col-span-2 rounded-2xl border border-white/10 bg-[#1A242F] p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-xl font-bold text-white">Tentang BE:FIRST</h2>
+            <span class="rounded-full bg-[#00A8E1]/15 px-3 py-1 text-xs font-semibold text-[#38BDF8]">Fandom: BESTY</span>
+          </div>
+          <p class="text-sm leading-relaxed text-[#CBD5E1]">
+            Dibentuk melalui audisi survival <strong class="text-white">THE FIRST</strong> (2021) di bawah naungan <strong class="text-white">BMSG / B-ME</strong> (label patungan bersama Avex) yang diproduseri <strong class="text-white">SKY-HI</strong>. Debut resmi pada <strong class="text-white">3 November 2021</strong> dengan single <em>Gifted.</em> (pra-debut <em>Shining One</em>, 16 Agustus 2021), memadukan Hip-Hop, R&amp;B, dan J-Pop berstandar global.
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs">
+            <div class="rounded-xl border border-white/10 bg-[#0F171E]/70 p-3">
+              <div class="text-slate-400">EP Global Pertama</div>
+              <div class="mt-0.5 font-semibold text-white">WATCH ME (Sept 2026)</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#0F171E]/70 p-3">
+              <div class="text-slate-400">Album Studio</div>
+              <div class="mt-0.5 font-semibold text-white">BE:4U (Nov 2026)</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#0F171E]/70 p-3">
+              <div class="text-slate-400">Single Natal</div>
+              <div class="mt-0.5 font-semibold text-white">Dance on Christmas</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#0F171E]/70 p-3">
+              <div class="text-slate-400">Konser Indonesia</div>
+              <div class="mt-0.5 font-semibold text-white">LaLaLa Fest (23 Agu 2026)</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#0F171E]/70 p-3">
+              <div class="text-slate-400">Konser Stadion</div>
+              <div class="mt-0.5 font-semibold text-white">Ajinomoto Stadium</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#0F171E]/70 p-3">
+              <div class="text-slate-400">Panggung Akhir Tahun</div>
+              <div class="mt-0.5 font-semibold text-white">NHK Kohaku ke-77</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#00A8E1]/30 bg-gradient-to-b from-[#1A242F] to-[#0F171E] p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="text-xs font-bold tracking-wider text-[#00A8E1] uppercase">Quick Hub</span>
+            <h3 class="font-display text-lg font-bold text-white">Jelajahi Arsip BESTY</h3>
+            <p class="text-xs sm:text-sm text-[#CBD5E1]">
+              25 Music Video resmi, dokumentasi THE FIRST, vlog tur dunia, BTS Moments, diskografi Spotify, dan 2 kuis interaktif.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="navigateTo('profiles')" class="rounded-xl border border-white/15 bg-[#1A242F] px-3 py-2.5 text-xs font-semibold hover:border-[#00A8E1]">6 Member</button>
+            <button type="button" onclick="navigateTo('mvs')" class="rounded-xl border border-white/15 bg-[#1A242F] px-3 py-2.5 text-xs font-semibold hover:border-[#00A8E1]">25 MVs</button>
+            <button type="button" onclick="navigateTo('discography')" class="rounded-xl border border-white/15 bg-[#1A242F] px-3 py-2.5 text-xs font-semibold hover:border-[#00A8E1]">Spotify</button>
+            <button type="button" onclick="navigateTo('quizzes')" class="rounded-xl bg-[#00A8E1] px-3 py-2.5 text-xs font-bold text-[#0F171E] hover:bg-[#38BDF8]">Kuis Seru</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Carousels -->
+      <div id="home-carousels" class="space-y-10"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 4. PROFILES SECTION                                                 -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-profiles" class="space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-[#00A8E1] uppercase">Lineup Resmi</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Profil 6 Member BE:FIRST</h2>
+        </div>
+        <p class="text-sm text-[#CBD5E1]">Klik kartu member untuk melihat detail peran &amp; fakta unik.</p>
+      </div>
+
+      <!-- Interactive Member Cards -->
+      <div id="member-cards-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Biodata Table -->
+      <div class="overflow-x-auto rounded-2xl border border-white/10 bg-[#1A242F]">
+        <table class="w-full min-w-[680px] text-left text-sm">
+          <thead class="border-b border-white/10 bg-[#0F171E]/80 text-xs font-bold uppercase tracking-wider text-[#00A8E1]">
+            <tr>
+              <th class="px-4 py-3.5">Member</th>
+              <th class="px-4 py-3.5">Emoji</th>
+              <th class="px-4 py-3.5">Tanggal Lahir</th>
+              <th class="px-4 py-3.5">Asal / Tempat Lahir</th>
+              <th class="px-4 py-3.5">Zodiak</th>
+              <th class="px-4 py-3.5">Tinggi</th>
+              <th class="px-4 py-3.5">Gol. Darah</th>
+            </tr>
+          </thead>
+          <tbody id="member-biodata-tbody" class="divide-y divide-white/10 text-[#CBD5E1]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 5. MUSIC VIDEOS (ALL 25 EXACT ITEMS)                                -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-mvs" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-[#00A8E1] uppercase">Katalog Lengkap</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Music Videos (25 Rilisan)</h2>
+        </div>
+        <span class="text-xs text-[#CBD5E1]">Klik kartu untuk memutar atau simpan ke My List</span>
+      </div>
+      <div id="mvs-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 6. THE FIRST SECTION                                                -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-the-first" class="space-y-8">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#00A8E1] uppercase">Audisi Survival 2021</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Sejarah Audisi &lsquo;THE FIRST&rsquo;</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="lg:col-span-2 rounded-2xl border border-white/10 bg-[#1A242F] p-6 space-y-5">
+          <p class="text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
+            Didanai secara mandiri oleh <strong class="text-white">SKY-HI</strong> sebesar <strong class="text-white">100 juta yen</strong> dengan filosofi <em class="text-[#38BDF8]">&ldquo;Creative First, Quality First, Artistry First&rdquo;</em> dan <em class="text-[#38BDF8]">&ldquo;No Losers&rdquo;</em>—tanpa sistem voting penonton.
+          </p>
+
+          <!-- Selection Stages Pipeline -->
+          <div>
+            <h3 class="mb-3 text-xs font-bold uppercase tracking-wider text-[#00A8E1]">Tahapan Seleksi</h3>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span class="rounded-lg border border-white/15 bg-[#0F171E] px-3 py-2">Audisi Awal (231 &rarr; 30)</span>
+              <span class="text-[#00A8E1]">&rarr;</span>
+              <span class="rounded-lg border border-white/15 bg-[#0F171E] px-3 py-2">Evaluasi Tokyo (30 &rarr; 15)</span>
+              <span class="text-[#00A8E1]">&rarr;</span>
+              <span class="rounded-lg border border-white/15 bg-[#0F171E] px-3 py-2">Camp 1: Creative (15 &rarr; 12)</span>
+              <span class="text-[#00A8E1]">&rarr;</span>
+              <span class="rounded-lg border border-white/15 bg-[#0F171E] px-3 py-2">Camp 2: Vs. Pro Artist (12 &rarr; 11)</span>
+              <span class="text-[#00A8E1]">&rarr;</span>
+              <span class="rounded-lg border border-white/15 bg-[#0F171E] px-3 py-2">Semifinal: Shining One (11 &rarr; 10)</span>
+              <span class="text-[#00A8E1]">&rarr;</span>
+              <span class="rounded-lg bg-[#00A8E1] px-3 py-2 text-[#0F171E] font-bold">THE FIRST FINAL</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-2">
+            <div class="rounded-xl border border-white/10 bg-[#0F171E]/80 p-4 space-y-1.5">
+              <div class="text-xs font-bold text-[#00A8E1] uppercase">Pra-Debut &bull; 16 Agustus 2021</div>
+              <div class="font-display text-lg font-bold text-white">Shining One</div>
+              <p class="text-xs text-[#CBD5E1]">Future Bass &amp; Pop yang cerah, diproduseri SKY-HI &amp; &star;Taku Takahashi (m-flo), lirik turut ditulis SOTA. Meraih #2 Billboard Japan Hot 100.</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#0F171E]/80 p-4 space-y-1.5">
+              <div class="text-xs font-bold text-[#00A8E1] uppercase">Debut Resmi &bull; 3 November 2021</div>
+              <div class="font-display text-lg font-bold text-white">Gifted.</div>
+              <p class="text-xs text-[#CBD5E1]">Hip-Hop, R&amp;B, &amp; Trap yang megah dan intens. Debut langsung di peringkat #1 Billboard Japan Hot 100.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#00A8E1]/30 bg-[#1A242F] p-6 space-y-4">
+          <h3 class="font-display text-lg font-bold text-white">Tautan Resmi THE FIRST</h3>
+          <div id="the-first-links" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 7. VLOGS & VARIETY                                                  -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-vlogs" class="space-y-6">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#00A8E1] uppercase">Dokumentasi &amp; Hiburan</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Vlogs &amp; Variety</h2>
+      </div>
+      <div id="vlogs-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 8. MOMENTS (BEHIND THE SCENES)                                      -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-moments" class="space-y-6">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#00A8E1] uppercase">Behind The Scenes</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Moments &amp; Making Of</h2>
+      </div>
+      <div id="moments-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 9. DISCOGRAPHY (SPOTIFY EMBEDS + LINKS)                             -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-discography" class="space-y-6">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#00A8E1] uppercase">Audio Streaming</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">Diskografi Spotify BE:FIRST</h2>
+      </div>
+      <div id="discography-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 10. QUIZZES (INTERACTIVE)                                           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-quizzes" class="space-y-10">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#00A8E1] uppercase">Interaktif BESTY</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">BE:QUIZ — Kuis Penggemar</h2>
+      </div>
+
+      <!-- Quiz Tabs -->
+      <div class="flex flex-wrap gap-3">
+        <button id="tab-quiz-member" type="button" onclick="switchQuizTab('member')" class="rounded-xl bg-[#00A8E1] px-5 py-2.5 text-sm font-bold text-[#0F171E]">
+          Quiz A: Which BE:FIRST Member Are You?
+        </button>
+        <button id="tab-quiz-song" type="button" onclick="switchQuizTab('song')" class="rounded-xl border border-white/20 bg-[#1A242F] px-5 py-2.5 text-sm font-semibold text-white hover:border-[#00A8E1]">
+          Quiz B: What&rsquo;s Your BE:FIRST Theme Song?
+        </button>
+      </div>
+
+      <!-- Quiz A Container -->
+      <div id="quiz-member-panel" class="rounded-2xl border border-white/10 bg-[#1A242F] p-6 sm:p-8 space-y-6"></div>
+
+      <!-- Quiz B Container -->
+      <div id="quiz-song-panel" class="hidden rounded-2xl border border-white/10 bg-[#1A242F] p-6 sm:p-8 space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIDEO PLAYER MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-4xl overflow-hidden rounded-2xl border border-[#00A8E1]/50 bg-[#1A242F] shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
+        <div>
+          <span id="modal-category" class="text-[11px] font-bold uppercase tracking-wider text-[#00A8E1]"></span>
+          <h3 id="modal-title" class="font-display text-lg font-bold text-white"></h3>
+        </div>
+        <button type="button" onclick="closeVideoModal()" class="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-bold text-white hover:bg-red-500/80">
+          &#10005; Tutup
+        </button>
+      </div>
+
+      <div class="relative aspect-video w-full bg-[#0F171E]">
+        <iframe
+          id="modal-iframe"
+          class="h-full w-full"
+          src=""
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        <div id="modal-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#0F171E]">
+          <p class="text-sm text-[#CBD5E1]">Playlist, siaran langsung, atau video ini lebih optimal dibuka langsung di YouTube.</p>
+          <a id="modal-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-[#00A8E1] px-5 py-2.5 text-sm font-bold text-[#0F171E]">
+            Buka di YouTube &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#0F171E]/60">
+        <div class="flex items-center gap-2">
+          <button id="modal-mylist-btn" type="button" class="rounded-lg border border-white/20 bg-[#1A242F] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#00A8E1]">
+            + Simpan ke My List
+          </button>
+          <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[#00A8E1] px-4 py-2 text-xs font-bold text-[#0F171E] hover:bg-[#38BDF8]">
+            Open on YouTube &#8599;
+          </a>
+        </div>
+        <span class="text-xs text-slate-400">BE:PLAY Unofficial Fan Archive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MY LIST DRAWER MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="mylist-modal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/75 backdrop-blur-sm">
+    <div class="flex h-full w-full max-w-md flex-col border-l border-[#00A8E1]/40 bg-[#1A242F] p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h3 class="font-display text-xl font-bold text-white">My List <span id="drawer-count" class="text-[#00A8E1]">(0)</span></h3>
+        <button type="button" onclick="closeMyListDrawer()" class="rounded-lg bg-white/10 px-3 py-1 text-sm font-bold hover:bg-white/20">&#10005;</button>
+      </div>
+      <div id="mylist-items" class="my-4 flex-1 space-y-3 overflow-y-auto pr-1"></div>
+      <button type="button" onclick="clearMyList()" class="w-full rounded-xl border border-red-400/40 bg-red-500/10 py-2.5 text-xs font-bold text-red-300 hover:bg-red-500/20">
+        Kosongkan My List
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#0F171E] py-8 text-center text-xs text-[#CBD5E1]">
+    <div class="mx-auto max-w-[1440px] px-4 space-y-2">
+      <div class="font-display text-base font-extrabold text-white">BE<span class="text-[#00A8E1]">:</span>PLAY</div>
+      <p>Unofficial BE:FIRST Fan Streaming Hub &bull; Terinspirasi Prime Video &amp; bnd-flix.carrd.co</p>
+      <p class="text-slate-500">Konten media &amp; aset milik BMSG / B-ME, Avex, dan pemegang hak cipta masing-masing.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & LOGIC                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. DATA CATALOGS
+    // ---------------------------------------------------------------------
+    const HERO_SPOTLIGHTS = {
+      christmas: {
+        id: 'mv-1',
+        title: 'Dance on Christmas',
+        desc: 'Single digital penuh perayaan dari BE:FIRST (November 2026) yang menutup tahun bersejarah bersama BESTY—dari showcase global WATCH ME hingga panggung stadion.',
+        url: 'https://www.youtube.com/watch?v=Qkfdl-udUxA',
+        category: 'Music Video • 2026'
+      },
+      watchme: {
+        id: 'mv-3',
+        title: 'WATCH ME feat. BIA',
+        desc: 'Kolaborasi global bertenaga dari EP perdana WATCH ME (September 2026) yang memperluas jejak BE:FIRST ke panggung internasional.',
+        url: 'https://www.youtube.com/watch?v=uzsSnLLHx5M',
+        category: 'Global EP • 2026'
+      },
+      be4u: {
+        id: 'album-be4u',
+        title: 'BE:4U Album',
+        desc: 'Album studio BE:FIRST (November 2026) dengan eksplorasi vokal, rap, dan produksi matang untuk BESTY.',
+        url: 'https://open.spotify.com/intl-id/album/16ViymeyDqvnGEpKUrWu3x',
+        category: 'Studio Album • 2026',
+        isSpotify: true
+      }
+    };
+
+    const MUSIC_VIDEOS = [
+      { no: 1, title: 'Dance on Christmas', url: 'https://www.youtube.com/watch?v=Qkfdl-udUxA' },
+      { no: 2, title: 'NOW U KNOW', url: 'https://www.youtube.com/watch?v=I83-uq6iwcM' },
+      { no: 3, title: 'WATCH ME feat. BIA', url: 'https://www.youtube.com/watch?v=uzsSnLLHx5M' },
+      { no: 4, title: 'BE:FIRST ALL DAY', url: 'https://www.youtube.com/watch?v=6gUu7J9w65I' },
+      { no: 5, title: '街灯 (Gaitou)', url: 'https://www.youtube.com/watch?v=haPeRPYCR6U' },
+      { no: 6, title: 'I Want You Back', url: 'https://www.youtube.com/watch?v=XT0BNQtIEUM' },
+      { no: 7, title: '空 (Sora)', url: 'https://www.youtube.com/watch?v=JDGDJXzuTwo' },
+      { no: 8, title: 'Secret Garden', url: 'https://www.youtube.com/watch?v=WY1spB1J0vw' },
+      { no: 9, title: 'GRIT', url: 'https://www.youtube.com/watch?v=M6h6ef22nF4' },
+      { no: 10, title: 'Spacecraft', url: 'https://www.youtube.com/watch?v=39gKRkbZY7M' },
+      { no: 11, title: 'Sailing', url: 'https://www.youtube.com/watch?v=ZcT-aJ7sV3M' },
+      { no: 12, title: 'Blissful', url: 'https://youtu.be/ZMcNU2hfD_M' },
+      { no: 13, title: 'Hush-Hush — BE:FIRST X ATEEZ', url: 'https://www.youtube.com/watch?v=6KEqMEmyuIs' },
+      { no: 14, title: 'Masterplan', url: 'https://www.youtube.com/watch?v=66fAVPh_9j4' },
+      { no: 15, title: 'Mainstream', url: 'https://www.youtube.com/watch?v=mL7g54hXfhI' },
+      { no: 16, title: 'Smile Again', url: 'https://www.youtube.com/watch?v=ZZG7PAPCX4E' },
+      { no: 17, title: 'Boom Boom Back', url: 'https://www.youtube.com/watch?v=b-IGI9yr4do' },
+      { no: 18, title: 'Message', url: 'https://www.youtube.com/watch?v=h3buzHSWbG0' },
+      { no: 19, title: 'Scream', url: 'https://www.youtube.com/watch?v=bGuIdiEdl8I' },
+      { no: 20, title: 'Betrayal Game', url: 'https://www.youtube.com/watch?v=57SEhO-jIdI' },
+      { no: 21, title: 'Bye-Good-Bye', url: 'https://www.youtube.com/watch?v=FRpunqjWZkA' },
+      { no: 22, title: 'Brave Generation', url: 'https://www.youtube.com/watch?v=LuWQtlcoXes' },
+      { no: 23, title: 'Gifted.', url: 'https://www.youtube.com/watch?v=hwc6dE7hjUU' },
+      { no: 24, title: 'Kick Start', url: 'https://www.youtube.com/watch?v=Cx1V8fMtHD0' },
+      { no: 25, title: 'Shining One', url: 'https://www.youtube.com/watch?v=FGbv7b1UZAU' }
+    ];
+
+    const THE_FIRST_ITEMS = [
+      { id: 'tf-1', title: 'THE FIRST — Babak Seleksi Awal', category: 'Audition THE FIRST', url: 'https://www.youtube.com/playlist?list=PL52OyqYAfVEeSP305ooO9TDz0fKY8gOcc', isPlaylist: true },
+      { id: 'tf-2', title: 'THE FIRST — Training Camp', category: 'Audition THE FIRST', url: 'https://www.youtube.com/playlist?list=PL52OyqYAfVEeyUT1w124deL6-eUc7tjg8', isPlaylist: true },
+      { id: 'tf-3', title: 'THE FIRST — Final Screening', category: 'Audition THE FIRST', url: 'https://www.youtube.com/live/30lDQin6VfI', isLive: true }
+    ];
+
+    const VLOGS_VARIETY = [
+      { id: 'vv-1', title: "You're My 'BESTY'", category: 'Variety Playlist', url: 'https://www.youtube.com/playlist?list=PLbnrvWONK6FcnT_u87ljOQ-n419GILIo3', isPlaylist: true },
+      { id: 'vv-2', title: "Vlog #29 WORLD SHOWCASE 2026 'WATCH ME' in ASIA", category: 'Vlog • Bangkok, Taipei, Manila', url: 'https://www.youtube.com/watch?v=FZPAd4q63ps' },
+      { id: 'vv-3', title: "Vlog #28 'WATCH ME' Special Mini Live & Talk in US", category: 'Vlog • LA & Hawaii', url: 'https://www.youtube.com/watch?v=_wYcCM9bvu8' },
+      { id: 'vv-4', title: 'Vlog #25 Festival & Event Vlog - 2026 Spring Part 2', category: 'Vlog • Spring 2026', url: 'https://www.youtube.com/watch?v=vHCkR1b2R4g' },
+      { id: 'vv-5', title: "Vlog #15 World Tour 2025 'Who is BE:FIRST?' Part 4", category: 'Vlog • NY & Honolulu', url: 'https://www.youtube.com/watch?v=w31V106vd4w' }
+    ];
+
+    const MOMENTS_BTS = [
+      { id: 'bts-1', title: "Architects of the Stage: Behind 'Masterplan'", category: 'Behind The Scenes', url: 'https://www.youtube.com/watch?v=2-BhZ71Ld4k' },
+      { id: 'bts-2', title: "Breaking the Rules: Underground Shoot of 'Mainstream'", category: 'Behind The Scenes', url: 'https://www.youtube.com/watch?v=53U5ToCXZl4' },
+      { id: 'bts-3', title: "90s Hip-Hop Rewind: On Set of 'Boom Boom Back'", category: 'Behind The Scenes', url: 'https://www.youtube.com/watch?v=f1tRpntwAGA' },
+      { id: 'bts-4', title: "Capturing Pure Emotion: Making of 'Smile Again'", category: 'Behind The Scenes', url: 'https://www.youtube.com/watch?v=coW3-AFN8zY' },
+      { id: 'bts-5', title: "Unleashing the Beast: Inside the 'Scream' Set", category: 'Behind The Scenes', url: 'https://www.youtube.com/watch?v=pa0JrxPmNk8' },
+      { id: 'bts-6', title: "Where It All Started: Pre-Debut Shoot of 'Shining One'", category: 'Behind The Scenes', url: 'https://www.youtube.com/watch?v=GrQ6JedhXB4' }
+    ];
+
+    const DISCOGRAPHY = [
+      {
+        id: 'sp-be1',
+        title: 'Album BE:1',
+        type: 'Album',
+        url: 'https://open.spotify.com/intl-id/album/3bzgtBdR3ljgLUxFTBfCmU',
+        embed: 'https://open.spotify.com/embed/album/3bzgtBdR3ljgLUxFTBfCmU?utm_source=generator&theme=0'
+      },
+      {
+        id: 'sp-2be',
+        title: 'Album 2:BE',
+        type: 'Album',
+        url: 'https://open.spotify.com/intl-id/album/74A3CHRxkm987Bu4P1iBmA',
+        embed: 'https://open.spotify.com/embed/album/74A3CHRxkm987Bu4P1iBmA?utm_source=generator&theme=0'
+      },
+      {
+        id: 'sp-be4u',
+        title: 'Album BE:4U',
+        type: 'Album',
+        url: 'https://open.spotify.com/intl-id/album/16ViymeyDqvnGEpKUrWu3x',
+        embed: 'https://open.spotify.com/embed/album/16ViymeyDqvnGEpKUrWu3x?utm_source=generator&theme=0'
+      },
+      {
+        id: 'sp-best',
+        title: 'Best Album BE:ST',
+        type: 'Best Album',
+        url: 'https://open.spotify.com/intl-id/album/5gCWMD9Ib9ZtNDhJlKRVPF',
+        embed: 'https://open.spotify.com/embed/album/5gCWMD9Ib9ZtNDhJlKRVPF?utm_source=generator&theme=0'
+      },
+      {
+        id: 'sp-thisis',
+        title: 'Playlist This Is BE:FIRST',
+        type: 'Playlist',
+        url: 'https://open.spotify.com/playlist/37i9dQZF1DWW134Fcht13F',
+        embed: 'https://open.spotify.com/embed/playlist/37i9dQZF1DWW134Fcht13F?utm_source=generator&theme=0'
+      }
+    ];
+
+    const MEMBERS = [
+      {
+        key: 'SOTA',
+        name: 'SOTA (Shimao Sōta)',
+        emoji: '🐬',
+        dob: '18 Januari 2001',
+        origin: 'Prefektur Kanagawa',
+        zodiac: 'Capricorn ♑',
+        height: '174 cm',
+        blood: 'AB',
+        role: 'Main Dancer, Main Rapper',
+        quizTitle: 'The Passionate Perfectionist',
+        bio: 'Juara dunia 4 kali World Hip Hop Dance Championship bersama Kana-Boon. Otak koreografi grup dengan rap cepat, artikulasi tajam, dan energi kompetitif yang menular.',
+        quizDesc: 'Kamu penuh energi, pekerja keras, dan selalu totalitas dalam hal yang kamu cintai. Sekali punya target, kamu bakal mengejarnya habis-habisan sambil tetap menyemangati orang di sekitarmu.',
+        driveCardUrl: 'https://drive.google.com/drive/folders/1nlMLWZOlu14BxaNa9U7i05zEUAAkRR3J'
+      },
+      {
+        key: 'SHUNTO',
+        name: 'SHUNTO (Kubo Shunto)',
+        emoji: '🧢',
+        dob: '1 September 2003',
+        origin: 'Prefektur Aichi',
+        zodiac: 'Virgo ♍',
+        height: '175 cm',
+        blood: 'A',
+        role: 'Vocalist, Rapper, Dancer',
+        quizTitle: 'The Cool All-Rounder',
+        bio: 'Pemilik vokal serak (husky) bernada tinggi yang penuh energi dan karisma panggung kuat. Cool di atas panggung, santai dan humoris di luar panggung.',
+        quizDesc: 'Dari luar kamu tampak santai dan effortless, tapi di dalamnya tersimpan tekad baja dan sisi sensitif yang dalam. Kamu tahu persis kapan harus bersenang-senang dan kapan harus tampil memukau.',
+        driveCardUrl: 'https://drive.google.com/drive/folders/1nlMLWZOlu14BxaNa9U7i05zEUAAkRR3J'
+      },
+      {
+        key: 'MANATO',
+        name: 'MANATO (Hirose Manato)',
+        emoji: '🐧',
+        dob: '29 April 2001',
+        origin: 'Prefektur Fukuoka',
+        zodiac: 'Taurus ♉',
+        height: '173 cm',
+        blood: 'A',
+        role: 'Main Vocalist, Dancer',
+        quizTitle: 'The Chill Mood-Maker',
+        bio: 'Pernah belajar musik di New York melalui beasiswa. Penguasaan ritme dan teknik vokal R&B sangat matang, bersih, dan stabil. Satu-satunya member dari Kyushu (Fukuoka).',
+        quizDesc: 'Kamu punya selera humor natural dan pembawaan yang hangat. Di tengah situasi tegang sekalipun, kehadiranmu selalu berhasil bikin suasana kembali cair dan nyaman.',
+        driveCardUrl: 'https://drive.google.com/drive/folders/1nlMLWZOlu14BxaNa9U7i05zEUAAkRR3J'
+      },
+      {
+        key: 'RYUHEI',
+        name: 'RYUHEI (Kuroda Ryūhei)',
+        emoji: '🐉',
+        dob: '7 November 2006',
+        origin: 'Prefektur Aichi',
+        zodiac: 'Scorpio ♏',
+        height: '183 cm',
+        blood: 'AB',
+        role: 'Vocalist, Dancer, Maknae',
+        quizTitle: 'The Artistic Old Soul',
+        bio: 'Member termuda sekaligus salah satu yang tertinggi (183 cm). Memiliki aura panggung dewasa, artistik, dan suara rendah yang lembut (airy).',
+        quizDesc: 'Pemikiranmu dewasa, unik, dan penuh kepekaan seni. Kamu nggak suka ikut-ikutan arus utama dan selalu punya cara tersendiri untuk mengekspresikan isi kepala serta perasaanmu.',
+        driveCardUrl: 'https://drive.google.com/drive/folders/1nlMLWZOlu14BxaNa9U7i05zEUAAkRR3J'
+      },
+      {
+        key: 'JUNON',
+        name: 'JUNON (Ikegame Junon)',
+        emoji: '🐢',
+        dob: '23 Mei 1998',
+        origin: 'Tokyo',
+        zodiac: 'Gemini ♊',
+        height: '183 cm',
+        blood: 'A',
+        role: 'Main Vocalist, Member Tertua',
+        quizTitle: 'The Serene Anchor',
+        bio: 'Berangkat tanpa pengalaman tari profesional sebelum audisi THE FIRST, namun melesat pesat hingga mampu menari koreografi rumit sambil menyanyikan high notes dengan stabil.',
+        quizDesc: 'Kamu adalah sosok yang tenang, sabar, dan nggak gampang goyah oleh drama sekitar. Kelembutan dan kestabilan emosimu bikin kamu jadi tempat bersandar yang menenangkan.',
+        driveCardUrl: 'https://drive.google.com/drive/folders/1nlMLWZOlu14BxaNa9U7i05zEUAAkRR3J'
+      },
+      {
+        key: 'LEO',
+        name: 'LEO (Kamimura Reo)',
+        emoji: '🦁',
+        dob: '8 September 1998',
+        origin: 'Tokyo',
+        zodiac: 'Virgo ♍',
+        height: '179 cm',
+        blood: 'O',
+        role: 'Vocalist, Dancer, Mood Maker',
+        quizTitle: 'The Golden Heart Leader',
+        bio: 'Pemilik suara hangat, jernih, dan emosional. Berperan sebagai jantung sekaligus pemimpin spiritual grup yang ramah, suportif, dan menjadi perekat keharmonisan.',
+        quizDesc: 'Empatimu sangat tinggi dan kamu selalu memprioritaskan kebahagiaan orang-orang tersayang. Ketulusan dan energi positifmu bikin siapa pun merasa dihargai saat berada di dekatmu.',
+        driveCardUrl: 'https://drive.google.com/drive/folders/1nlMLWZOlu14BxaNa9U7i05zEUAAkRR3J'
+      }
+    ];
+
+    const QUIZ_MEMBER_QUESTIONS = [
+      {
+        q: '1. Kalau lagi nongkrong bareng teman-teman, peran kamu biasanya jadi apa?',
+        options: [
+          { label: 'Yang paling perhatian memastikan semua orang nyaman dan nggak ada yang dicuekin', member: 'LEO' },
+          { label: 'Tukang bikin suasana cair lewat celetukan kocak dan santai', member: 'MANATO' },
+          { label: 'Kalem, lebih banyak mendengarkan, tapi sekali ngomong langsung kena', member: 'JUNON' },
+          { label: 'Pengamat yang jeli dan suka kasih komentar tajam tapi jujur', member: 'RYUHEI' },
+          { label: 'Yang paling semangat ngidein aktivitas seru atau bikin challenge dadakan', member: 'SOTA' },
+          { label: 'Kelihatan santai dan cool di luar, tapi aslinya penuh energi kalau udah klop', member: 'SHUNTO' }
+        ]
+      },
+      {
+        q: '2. Gimana cara kamu mengisi ulang energi (recharge) pas akhir pekan?',
+        options: [
+          { label: 'Tidur panjang sepuasnya tanpa alarm, terus nyantai di kasur', member: 'JUNON' },
+          { label: 'Latihan hobi baru, olahraga, atau bergerak aktif biar nggak bosan', member: 'SOTA' },
+          { label: 'Dengerin musik sambil rebahan atau nonton video seru sendirian', member: 'SHUNTO' },
+          { label: 'Ngobrol atau jalan bareng orang-orang terdekat', member: 'LEO' },
+          { label: 'Nonton komedi atau nyari makanan enak biar mood balik', member: 'MANATO' },
+          { label: 'Eksplorasi hal artistik, baca, atau bengong sambil mikirin banyak hal', member: 'RYUHEI' }
+        ]
+      },
+      {
+        q: '3. Pas lagi menghadapi masalah atau tekanan berat, reaksi pertamamu adalah...',
+        options: [
+          { label: 'Tetap tenang dan nggak panik, hadapi pelan-pelan sesuai ritme sendiri', member: 'JUNON' },
+          { label: 'Ubah rasa tertekan jadi ambisi buat kasih performa terbaik', member: 'SHUNTO' },
+          { label: 'Mikir strategis dan terus latihan/coba sampai ketemu solusinya', member: 'SOTA' },
+          { label: 'Analisis situasinya secara mendalam dari sudut pandang yang beda', member: 'RYUHEI' },
+          { label: 'Cairkan suasana dulu biar kepala nggak terlalu tegang', member: 'MANATO' },
+          { label: 'Pastikan tim atau orang di sekitar aman dulu sebelum mikirin diri sendiri', member: 'LEO' }
+        ]
+      },
+      {
+        q: '4. Gaya berpakaian (outfit) andalan kamu sehari-hari?',
+        options: [
+          { label: 'Streetwear longgar, nyaman dipakai bergerak bebas, plus sepatu kets keren', member: 'SOTA' },
+          { label: 'Simpel, rapi, dan elegan tanpa banyak aksesoris mencolok', member: 'JUNON' },
+          { label: 'Kasual dengan sentuhan edgy, sering pakai topi atau hoodie', member: 'SHUNTO' },
+          { label: 'Artsy dan unik, suka eksperimen siluet atau gaya yang beda dari orang lain', member: 'RYUHEI' },
+          { label: 'Bersih, cerah, dan approachable—bikin orang langsung ngerasa ramah', member: 'LEO' },
+          { label: 'Santai, klasik, dan gampang dipadupadankan buat segala situasi', member: 'MANATO' }
+        ]
+      },
+      {
+        q: '5. Pujian apa yang paling sering kamu terima dari orang lain?',
+        options: [
+          { label: '"Kamu dewasa dan dewasa banget pemikirannya."', member: 'RYUHEI' },
+          { label: '"Kamu kalau udah fokus sama sesuatu, totalitasnya nggak main-main."', member: 'SOTA' },
+          { label: '"Kamu orangnya hangat banget, bikin nyaman kalau cerita."', member: 'LEO' },
+          { label: '"Suara atau pembawaan kamu tuh adem dan nenangin."', member: 'JUNON' },
+          { label: '"Kamu selalu bikin hari orang lain jadi lebih seru!"', member: 'MANATO' },
+          { label: '"Aura kamu tuh keren banget pas lagi serius ngerjain sesuatu."', member: 'SHUNTO' }
+        ]
+      },
+      {
+        q: '6. Pilih satu kata yang paling menggambarkan prinsip hidupmu:',
+        options: [
+          { label: 'Passion (Gairah & totalitas)', member: 'SOTA' },
+          { label: 'Sincerity (Ketulusan)', member: 'LEO' },
+          { label: 'Balance (Keseimbangan & ketenangan)', member: 'JUNON' },
+          { label: 'Authenticity (Jadi diri sendiri)', member: 'SHUNTO' },
+          { label: 'Humor (Kebahagiaan sederhana)', member: 'MANATO' },
+          { label: 'Depth (Kedalaman makna)', member: 'RYUHEI' }
+        ]
+      }
+    ];
+
+    const QUIZ_SONG_QUESTIONS = [
+      {
+        q: '1. Lagi pengen dengerin musik di waktu dan cuaca seperti apa?',
+        options: [
+          { label: 'Malam hari di tengah lampu kota yang terang', vibe: 'hype' },
+          { label: 'Pagi cerah berangin sambil jalan santai', vibe: 'positive' },
+          { label: 'Sore mendung atau hujan rintik di balik jendela', vibe: 'mellow' },
+          { label: 'Senja keemasan pas lagi nyetir atau naik kereta pulang', vibe: 'groovy' }
+        ]
+      },
+      {
+        q: '2. Bagaimana level energimu hari ini?',
+        options: [
+          { label: '100% menyala! Siap menaklukkan tantangan apa pun', vibe: 'hype' },
+          { label: 'Ringan dan bahagia, lagi pengen senyum-senyum sendiri', vibe: 'positive' },
+          { label: 'Agak rendah, lagi pengen dimengerti dan dipeluk lewat lagu', vibe: 'mellow' },
+          { label: 'Santai mengalir, nggak buru-buru tapi tetap asyik', vibe: 'groovy' }
+        ]
+      },
+      {
+        q: '3. Pesan atau dorongan apa yang paling kamu butuhkan saat ini?',
+        options: [
+          { label: '"Jangan pedulikan standar orang lain, bikin aturanmu sendiri!"', vibe: 'hype' },
+          { label: '"Nikmati hari ini, hal-hal baik sedang menunggumu."', vibe: 'positive' },
+          { label: '"Kamu nggak sendirian, nggak apa-apa kalau sesekali merasa rapuh."', vibe: 'mellow' },
+          { label: '"Tarik napas dulu, ikuti iramanya, semuanya bakal baik-baik saja."', vibe: 'groovy' }
+        ]
+      },
+      {
+        q: '4. Kalau hidupmu hari ini dijadikan adegan film, scene-nya bakal seperti apa?',
+        options: [
+          { label: 'Adegan slow-motion berjalan penuh percaya diri menuju panggung besar', vibe: 'hype' },
+          { label: 'Lari-lari kecil bareng sahabat sambil ketawa lepas tanpa beban', vibe: 'positive' },
+          { label: 'Duduk menatap langit malam sambil mengingat kenangan berharga', vibe: 'mellow' },
+          { label: 'Hangout santai di kafe estetik sambil ngobrol ngalor-ngidul', vibe: 'groovy' }
+        ]
+      },
+      {
+        q: '5. Pilih satu warna yang paling mewakili mood-mu detik ini:',
+        options: [
+          { label: 'Hitam pekat & merah menyala', vibe: 'hype' },
+          { label: 'Kuning cerah & biru langit', vibe: 'positive' },
+          { label: 'Biru tua & perak lembut', vibe: 'mellow' },
+          { label: 'Oranye senja & ungu pastel', vibe: 'groovy' }
+        ]
+      }
+    ];
+
+    const SONG_RESULTS = {
+      hype: {
+        badge: '🔥 Dominan Hype/Ambisius',
+        title: "Mainstream (atau 'GRIT')",
+        vibe: 'Berani, percaya diri, dan anti-ikut-ikutan. Kamu lagi ada di fase pengen membuktikan diri dan melampaui batas.',
+        mvUrl: 'https://www.youtube.com/watch?v=mL7g54hXfhI',
+        spotifyUrl: 'https://open.spotify.com/playlist/37i9dQZF1DWW134Fcht13F'
+      },
+      positive: {
+        badge: '☀️ Dominan Positif/Ceria',
+        title: "Blissful (atau 'Bye-Good-Bye')",
+        vibe: 'Hangat, optimis, dan penuh rasa syukur. Kamu lagi memancarkan energi bahagia yang menular ke orang-orang di sekitarmu.',
+        mvUrl: 'https://youtu.be/ZMcNU2hfD_M',
+        spotifyUrl: 'https://open.spotify.com/playlist/37i9dQZF1DWW134Fcht13F'
+      },
+      mellow: {
+        badge: '🌧️ Dominan Mellow/Emosional',
+        title: "Message (atau 'Smile Again')",
+        vibe: 'Tulus, lembut, dan menyentuh hati. Kamu menghargai hubungan yang dalam dan butuh lagu yang terasa seperti pelukan hangat.',
+        mvUrl: 'https://www.youtube.com/watch?v=h3buzHSWbG0',
+        spotifyUrl: 'https://open.spotify.com/playlist/37i9dQZF1DWW134Fcht13F'
+      },
+      groovy: {
+        badge: '🌆 Dominan Groovy/Santai',
+        title: "Secret Garden (atau 'NOW U KNOW')",
+        vibe: 'Stylish, tenang, dan menikmati momen. Kamu tahu cara bersenang-senang tanpa harus terburu-buru.',
+        mvUrl: 'https://www.youtube.com/watch?v=WY1spB1J0vw',
+        spotifyUrl: 'https://open.spotify.com/playlist/37i9dQZF1DWW134Fcht13F'
+      }
+    };
+
+    // ---------------------------------------------------------------------
+    // 2. STATE & HELPERS
+    // ---------------------------------------------------------------------
+    const STORAGE_KEY = 'beplay_mylist_v1';
+    let myList = [];
+    let currentModalItem = null;
+    let memberAnswers = {};
+    let songAnswers = {};
+
+    function loadMyList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        myList = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        myList = [];
+      }
+      updateMyListBadge();
+    }
+
+    function saveMyList() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(myList));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+      updateMyListBadge();
+    }
+
+    function updateMyListBadge() {
+      const badge = document.getElementById('mylist-badge');
+      if (badge) badge.textContent = myList.length;
+    }
+
+    function isInMyList(id) {
+      return myList.some(item => item.id === id);
+    }
+
+    function toggleMyList(item) {
+      if (isInMyList(item.id)) {
+        myList = myList.filter(x => x.id !== item.id);
+      } else {
+        myList.unshift(item);
+      }
+      saveMyList();
+      renderMyListDrawer();
+      refreshHeroButtons();
+      if (currentModalItem && currentModalItem.id === item.id) {
+        updateModalMyListButton();
+      }
+    }
+
+    function clearMyList() {
+      myList = [];
+      saveMyList();
+      renderMyListDrawer();
+      refreshHeroButtons();
+    }
+
+    function extractYouTubeId(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('youtu.be')) return u.pathname.replace('/', '');
+        if (u.pathname.includes('/live/')) return u.pathname.split('/live/')[1].split('/')[0];
+        return u.searchParams.get('v');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function isPlaylistOrLive(url) {
+      return url.includes('playlist?') || url.includes('/live/');
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. SPLASH & NAVIGATION
+    // ---------------------------------------------------------------------
+    document.getElementById('enter-hub-btn').addEventListener('click', () => {
+      document.getElementById('splash-screen').classList.add('splash-hidden');
+    });
+
+    function reenterSplash() {
+      document.getElementById('splash-screen').classList.remove('splash-hidden');
+    }
+
+    function navigateTo(sectionKey) {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === sectionKey);
+      });
+      const map = {
+        home: 'section-home',
+        profiles: 'section-profiles',
+        mvs: 'section-mvs',
+        'the-first': 'section-the-first',
+        vlogs: 'section-vlogs',
+        moments: 'section-moments',
+        discography: 'section-discography',
+        quizzes: 'section-quizzes'
+      };
+      const target = document.getElementById(map[sectionKey] || 'section-home');
+      if (target) {
+        const offset = 84;
+        const y = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. HERO SPOTLIGHT
+    // ---------------------------------------------------------------------
+    let activeHeroKey = 'christmas';
+
+    function setHeroSpotlight(key) {
+      activeHeroKey = key;
+      const item = HERO_SPOTLIGHTS[key];
+      if (!item) return;
+
+      document.getElementById('hero-title').textContent = item.title;
+      document.getElementById('hero-desc').textContent = item.desc;
+
+      document.querySelectorAll('.hero-switch').forEach(btn => {
+        const isActive = btn.dataset.hero === key;
+        btn.className = isActive
+          ? 'hero-switch rounded-full border border-[#00A8E1] bg-[#00A8E1]/20 px-3 py-1 text-xs font-semibold text-white'
+          : 'hero-switch rounded-full border border-white/15 bg-[#0F171E]/70 px-3 py-1 text-xs font-semibold text-[#CBD5E1] hover:border-[#00A8E1]';
+      });
+
+      document.getElementById('hero-watch-btn').onclick = () => {
+        if (item.isSpotify) {
+          window.open(item.url, '_blank', 'noopener,noreferrer');
+        } else {
+          openVideoModal({
+            id: item.id,
+            title: item.title,
+            category: item.category,
+            url: item.url
+          });
+        }
+      };
+
+      refreshHeroButtons();
+    }
+
+    function refreshHeroButtons() {
+      const item = HERO_SPOTLIGHTS[activeHeroKey];
+      const btn = document.getElementById('hero-mylist-btn');
+      if (!item || !btn) return;
+      const saved = isInMyList(item.id);
+      btn.innerHTML = saved ? '<span>&#10003; In My List</span>' : '<span>+ My List</span>';
+      btn.onclick = () => toggleMyList({
+        id: item.id,
+        title: item.title,
+        category: item.category,
+        url: item.url
+      });
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. RENDERERS (CAROUSELS, MVs, PROFILES, VLOGS, MOMENTS, DISCOGRAPHY)
+    // ---------------------------------------------------------------------
+    function createMediaCard(item, badgeText) {
+      const card = document.createElement('div');
+      card.className = 'prime-card group flex flex-col justify-between overflow-hidden rounded-xl p-4 cursor-pointer';
+      const ytId = extractYouTubeId(item.url);
+      const thumbUrl = ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : '';
+
+      card.innerHTML = `
+        <div onclick="openVideoModal({ id: '${item.id}', title: '${item.title.replace(/'/g, "\\'")}', category: '${(item.category || 'BE:PLAY').replace(/'/g, "\\'")}', url: '${item.url}' })" class="space-y-3">
+          <div class="relative aspect-video w-full overflow-hidden rounded-lg bg-[#0F171E]">
+            ${thumbUrl ? `<img src="${thumbUrl}" alt="${item.title}" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" onerror="this.style.display='none'" />` : ''}
+            <div class="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition group-hover:opacity-100">
+              <span class="rounded-full bg-[#00A8E1] px-3 py-1.5 text-xs font-bold text-[#0F171E]">&#9654; Play</span>
+            </div>
+            <span class="absolute left-2 top-2 rounded bg-[#0F171E]/85 px-2 py-0.5 text-[10px] font-bold text-[#00A8E1]">${badgeText}</span>
+          </div>
+          <h3 class="font-display line-clamp-2 text-sm font-bold text-white group-hover:text-[#38BDF8]">${item.title}</h3>
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+          <button type="button" onclick="event.stopPropagation(); toggleMyList({ id: '${item.id}', title: '${item.title.replace(/'/g, "\\'")}', category: '${(item.category || 'BE:PLAY').replace(/'/g, "\\'")}', url: '${item.url}' })" class="text-[11px] font-semibold text-[#CBD5E1] hover:text-[#00A8E1]">
+            ${isInMyList(item.id) ? '&#10003; Saved' : '+ My List'}
+          </button>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-semibold text-[#00A8E1] hover:underline">
+            YouTube &#8599;
+          </a>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderCarousel(containerId, title, items, badgePrefix) {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-3';
+      const trackId = `track-${containerId}`;
+
+      wrap.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">${title}</h2>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="scrollTrack('${trackId}', -420)" class="rounded-lg border border-white/15 bg-[#1A242F] px-2.5 py-1 text-xs font-bold hover:border-[#00A8E1]">&larr;</button>
+            <button type="button" onclick="scrollTrack('${trackId}', 420)" class="rounded-lg border border-white/15 bg-[#1A242F] px-2.5 py-1 text-xs font-bold hover:border-[#00A8E1]">&rarr;</button>
+          </div>
+        </div>
+        <div id="${trackId}" class="no-scrollbar flex gap-4 overflow-x-auto pb-2"></div>
+      `;
+
+      const track = wrap.querySelector(`#${trackId}`);
+      items.forEach((it, idx) => {
+        const card = createMediaCard(it, `${badgePrefix} #${idx + 1}`);
+        card.classList.add('min-w-[250px]', 'sm:min-w-[280px]', 'max-w-[280px]', 'shrink-0');
+        track.appendChild(card);
+      });
+
+      document.getElementById('home-carousels').appendChild(wrap);
+    }
+
+    function scrollTrack(trackId, delta) {
+      const el = document.getElementById(trackId);
+      if (el) el.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
+    function renderAllSections() {
+      const mvItems = MUSIC_VIDEOS.map(m => ({
+        id: `mv-${m.no}`,
+        title: m.title,
+        category: `Music Video #${m.no}`,
+        url: m.url
+      }));
+
+      // Home Carousels
+      const homeCarousels = document.getElementById('home-carousels');
+      homeCarousels.innerHTML = '';
+      renderCarousel('mv', 'Music Videos (25 Rilisan)', mvItems, 'MV');
+      renderCarousel('tf', 'Audition THE FIRST', THE_FIRST_ITEMS, 'THE FIRST');
+      renderCarousel('vv', "You're My 'BESTY' & Latest Vlogs", VLOGS_VARIETY, 'VLOG');
+      renderCarousel('bts', 'Behind The Scenes Moments', MOMENTS_BTS, 'BTS');
+
+      // Music Videos Grid
+      const mvsGrid = document.getElementById('mvs-grid');
+      mvsGrid.innerHTML = '';
+      mvItems.forEach((m, i) => mvsGrid.appendChild(createMediaCard(m, `#${i + 1}`)));
+
+      // THE FIRST Links
+      const tfLinks = document.getElementById('the-first-links');
+      tfLinks.innerHTML = THE_FIRST_ITEMS.map(tf => `
+        <button type="button" onclick="openVideoModal({ id: '${tf.id}', title: '${tf.title.replace(/'/g, "\\'")}', category: '${tf.category}', url: '${tf.url}' })" class="flex w-full items-center justify-between rounded-xl border border-white/10 bg-[#0F171E] px-4 py-3 text-left text-sm font-semibold text-white transition hover:border-[#00A8E1]">
+          <span>${tf.title}</span>
+          <span class="text-[#00A8E1]">&#9654;</span>
+        </button>
+      `).join('');
+
+      // Vlogs Grid
+      const vlogsGrid = document.getElementById('vlogs-grid');
+      vlogsGrid.innerHTML = '';
+      VLOGS_VARIETY.forEach((v, i) => vlogsGrid.appendChild(createMediaCard(v, `VLOG ${i + 1}`)));
+
+      // Moments Grid
+      const momentsGrid = document.getElementById('moments-grid');
+      momentsGrid.innerHTML = '';
+      MOMENTS_BTS.forEach((m, i) => momentsGrid.appendChild(createMediaCard(m, `BTS ${i + 1}`)));
+
+      // Profiles Cards & Table
+      const cardsGrid = document.getElementById('member-cards-grid');
+      const tbody = document.getElementById('member-biodata-tbody');
+      cardsGrid.innerHTML = '';
+      tbody.innerHTML = '';
+
+      MEMBERS.forEach(mem => {
+        const card = document.createElement('div');
+        card.className = 'prime-card rounded-2xl p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0F171E] text-2xl border border-[#00A8E1]/30">${mem.emoji}</span>
+              <div>
+                <h3 class="font-display text-base font-bold text-white">${mem.name}</h3>
+                <p class="text-xs font-semibold text-[#00A8E1]">${mem.role}</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#CBD5E1]">${mem.bio}</p>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] text-slate-300">
+            <span class="rounded bg-[#0F171E] px-2 py-0.5">${mem.zodiac}</span>
+            <span class="rounded bg-[#0F171E] px-2 py-0.5">${mem.height}</span>
+            <span class="rounded bg-[#0F171E] px-2 py-0.5">Gol. ${mem.blood}</span>
+          </div>
+        `;
+        cardsGrid.appendChild(card);
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-white/5">
+            <td class="px-4 py-3 font-semibold text-white">${mem.name}</td>
+            <td class="px-4 py-3 text-lg">${mem.emoji}</td>
+            <td class="px-4 py-3">${mem.dob}</td>
+            <td class="px-4 py-3">${mem.origin}</td>
+            <td class="px-4 py-3">${mem.zodiac}</td>
+            <td class="px-4 py-3">${mem.height}</td>
+            <td class="px-4 py-3">${mem.blood}</td>
+          </tr>
+        `;
+      });
+
+      // Discography
+      const discoGrid = document.getElementById('discography-grid');
+      discoGrid.innerHTML = DISCOGRAPHY.map(sp => `
+        <div class="prime-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#00A8E1]">${sp.type}</span>
+              <h3 class="font-display text-lg font-bold text-white">${sp.title}</h3>
+            </div>
+            <a href="${sp.url}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[#00A8E1] px-3 py-1.5 text-xs font-bold text-[#0F171E] hover:bg-[#38BDF8]">
+              Buka di Spotify &#8599;
+            </a>
+          </div>
+          <iframe
+            class="h-[152px] w-full rounded-xl border border-white/10"
+            src="${sp.embed}"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. SEARCH / FILTER
+    // ---------------------------------------------------------------------
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      const sec = document.getElementById('search-results-section');
+      const grid = document.getElementById('search-results-grid');
+      const label = document.getElementById('search-query-label');
+
+      if (!q) {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      const allItems = [
+        ...MUSIC_VIDEOS.map(m => ({ id: `mv-${m.no}`, title: m.title, category: `MV #${m.no}`, url: m.url })),
+        ...THE_FIRST_ITEMS,
+        ...VLOGS_VARIETY,
+        ...MOMENTS_BTS
+      ];
+
+      const matches = allItems.filter(it =>
+        it.title.toLowerCase().includes(q) || (it.category && it.category.toLowerCase().includes(q))
+      );
+
+      label.textContent = `"${query}" (${matches.length})`;
+      grid.innerHTML = '';
+
+      if (matches.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-sm text-[#CBD5E1]">Tidak ditemukan video untuk kata kunci tersebut.</p>`;
+      } else {
+        matches.slice(0, 12).forEach(m => grid.appendChild(createMediaCard(m, m.category || 'ARCHIVE')));
+      }
+      sec.classList.remove('hidden');
+    }
+
+    function clearSearch() {
+      document.getElementById('global-search').value = '';
+      document.getElementById('search-results-section').classList.add('hidden');
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. VIDEO MODAL & MY LIST DRAWER
+    // ---------------------------------------------------------------------
+    function openVideoModal(item) {
+      currentModalItem = item;
+      const modal = document.getElementById('video-modal');
+      const iframe = document.getElementById('modal-iframe');
+      const fallback = document.getElementById('modal-fallback');
+
+      document.getElementById('modal-category').textContent = item.category || 'BE:PLAY';
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-external-link').href = item.url;
+      document.getElementById('modal-fallback-link').href = item.url;
+
+      const ytId = extractYouTubeId(item.url);
+      if (ytId && !isPlaylistOrLive(item.url)) {
+        fallback.classList.add('hidden');
+        iframe.classList.remove('hidden');
+        iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+      } else {
+        iframe.src = '';
+        iframe.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      }
+
+      updateModalMyListButton();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('video-modal');
+      const iframe = document.getElementById('modal-iframe');
+      iframe.src = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentModalItem = null;
+    }
+
+    function updateModalMyListButton() {
+      const btn = document.getElementById('modal-mylist-btn');
+      if (!currentModalItem || !btn) return;
+      const saved = isInMyList(currentModalItem.id);
+      btn.textContent = saved ? '✓ Tersimpan di My List' : '+ Simpan ke My List';
+      btn.onclick = () => toggleMyList(currentModalItem);
+    }
+
+    function openMyListDrawer() {
+      renderMyListDrawer();
+      const drawer = document.getElementById('mylist-modal');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeMyListDrawer() {
+      const drawer = document.getElementById('mylist-modal');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function renderMyListDrawer() {
+      const container = document.getElementById('mylist-items');
+      document.getElementById('drawer-count').textContent = `(${myList.length})`;
+
+      if (myList.length === 0) {
+        container.innerHTML = `<p class="rounded-xl border border-white/10 bg-[#0F171E] p-4 text-center text-xs text-[#CBD5E1]">Belum ada item tersimpan. Klik <strong>+ My List</strong> pada video mana pun.</p>`;
+        return;
+      }
+
+      container.innerHTML = myList.map(it => `
+        <div class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0F171E] p-3">
+          <button type="button" onclick="closeMyListDrawer(); openVideoModal({ id: '${it.id}', title: '${it.title.replace(/'/g, "\\'")}', category: '${(it.category || 'My List').replace(/'/g, "\\'")}', url: '${it.url}' })" class="text-left">
+            <div class="text-[10px] font-bold uppercase text-[#00A8E1]">${it.category || 'Saved'}</div>
+            <div class="text-xs font-bold text-white hover:text-[#38BDF8]">${it.title}</div>
+          </button>
+          <button type="button" onclick="toggleMyList({ id: '${it.id}', title: '${it.title.replace(/'/g, "\\'")}', category: '${(it.category || 'My List').replace(/'/g, "\\'")}', url: '${it.url}' })" class="rounded bg-white/10 px-2 py-1 text-[10px] font-bold text-slate-300 hover:bg-red-500/30">
+            Hapus
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------------------
+    // 8. QUIZZES (QUIZ A & QUIZ B)
+    // ---------------------------------------------------------------------
+    function switchQuizTab(tab) {
+      const isMember = tab === 'member';
+      document.getElementById('quiz-member-panel').classList.toggle('hidden', !isMember);
+      document.getElementById('quiz-song-panel').classList.toggle('hidden', isMember);
+
+      document.getElementById('tab-quiz-member').className = isMember
+        ? 'rounded-xl bg-[#00A8E1] px-5 py-2.5 text-sm font-bold text-[#0F171E]'
+        : 'rounded-xl border border-white/20 bg-[#1A242F] px-5 py-2.5 text-sm font-semibold text-white hover:border-[#00A8E1]';
+
+      document.getElementById('tab-quiz-song').className = !isMember
+        ? 'rounded-xl bg-[#00A8E1] px-5 py-2.5 text-sm font-bold text-[#0F171E]'
+        : 'rounded-xl border border-white/20 bg-[#1A242F] px-5 py-2.5 text-sm font-semibold text-white hover:border-[#00A8E1]';
+    }
+
+    function renderMemberQuiz() {
+      const panel = document.getElementById('quiz-member-panel');
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      let html = `
+        <div class="space-y-1">
+          <h3 class="font-display text-xl font-bold text-white">Which BE:FIRST Member Are You?</h3>
+          <p class="text-xs sm:text-sm text-[#CBD5E1]">Jawab 6 pertanyaan berikut (+1 poin per member) untuk melihat kartu karakter ala poster Prime Video.</p>
+        </div>
+        <div class="space-y-5">
+      `;
+
+      QUIZ_MEMBER_QUESTIONS.forEach((item, qIdx) => {
+        html += `<div class="rounded-xl border border-white/10 bg-[#0F171E]/80 p-4 space-y-2.5">
+          <p class="text-sm font-bold text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-2 md:grid-cols-2">`;
+
+        item.options.forEach((opt, oIdx) => {
+          const active = memberAnswers[qIdx] === opt.member;
+          html += `
+            <button type="button" onclick="selectMemberAnswer(${qIdx}, '${opt.member}')" class="rounded-lg border px-3.5 py-2.5 text-left text-xs sm:text-sm transition ${active ? 'border-[#00A8E1] bg-[#00A8E1]/20 font-semibold text-white' : 'border-white/10 bg-[#1A242F] text-[#CBD5E1] hover:border-[#00A8E1]/60'}">
+              <span class="font-bold text-[#00A8E1] mr-1.5">${letters[oIdx]}.</span> ${opt.label}
+            </button>
+          `;
+        });
+        html += `</div></div>`;
+      });
+
+      html += `</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="calculateMemberQuiz()" class="rounded-xl bg-[#00A8E1] px-6 py-3 text-sm font-bold text-[#0F171E] hover:bg-[#38BDF8]">
+            Lihat Hasil Karakter
+          </button>
+          <button type="button" onclick="resetMemberQuiz()" class="rounded-xl border border-white/20 bg-[#0F171E] px-5 py-3 text-xs font-semibold text-[#CBD5E1] hover:border-[#00A8E1]">
+            Reset Jawaban
+          </button>
+        </div>
+        <div id="quiz-member-result"></div>
+      `;
+      panel.innerHTML = html;
+    }
+
+    function selectMemberAnswer(qIdx, memberKey) {
+      memberAnswers[qIdx] = memberKey;
+      renderMemberQuiz();
+    }
+
+    function resetMemberQuiz() {
+      memberAnswers = {};
+      renderMemberQuiz();
+    }
+
+    function calculateMemberQuiz() {
+      const scores = { SOTA: 0, SHUNTO: 0, MANATO: 0, RYUHEI: 0, JUNON: 0, LEO: 0 };
+      Object.values(memberAnswers).forEach(m => {
+        if (scores[m] !== undefined) scores[m] += 1;
+      });
+
+      let winnerKey = 'SOTA';
+      let maxScore = -1;
+      Object.entries(scores).forEach(([k, v]) => {
+        if (v > maxScore) {
+          maxScore = v;
+          winnerKey = k;
+        }
+      });
+
+      const mem = MEMBERS.find(m => m.key === winnerKey) || MEMBERS[0];
+      const resEl = document.getElementById('quiz-member-result');
+      resEl.innerHTML = `
+        <div class="mt-4 rounded-2xl border-2 border-[#00A8E1] bg-gradient-to-br from-[#0F171E] via-[#1A242F] to-[#0F171E] p-6 space-y-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded bg-[#00A8E1] px-2.5 py-1 text-xs font-extrabold text-[#0F171E]">PRIME POSTER RESULT</span>
+            <span class="text-xs text-[#CBD5E1]">Skor Tertinggi: ${maxScore} / 6</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1A242F] text-4xl border border-[#00A8E1]/40">${mem.emoji}</div>
+            <div>
+              <h4 class="font-display text-2xl font-extrabold text-white">${mem.emoji} ${mem.key} &mdash; ${mem.quizTitle}</h4>
+              <p class="text-xs font-semibold text-[#00A8E1]">${mem.role}</p>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed text-[#CBD5E1]">${mem.quizDesc}</p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="${mem.driveCardUrl}" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-[#00A8E1] px-4 py-2 text-xs font-bold text-[#0F171E] hover:bg-[#38BDF8]">
+              Aset Kartu QUIZ_RESULT_${mem.key} (Drive) &#8599;
+            </a>
+            <button type="button" onclick="navigateTo('profiles')" class="rounded-xl border border-white/20 bg-[#1A242F] px-4 py-2 text-xs font-semibold text-white hover:border-[#00A8E1]">
+              Lihat Biodata Lengkap
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSongQuiz() {
+      const panel = document.getElementById('quiz-song-panel');
+      const letters = ['A', 'B', 'C', 'D'];
+      let html = `
+        <div class="space-y-1">
+          <h3 class="font-display text-xl font-bold text-white">What&rsquo;s Your BE:FIRST Theme Song?</h3>
+          <p class="text-xs sm:text-sm text-[#CBD5E1]">Jawab 5 pertanyaan untuk menemukan lagu tema BE:FIRST yang paling cocok dengan vibe-mu hari ini.</p>
+        </div>
+        <div class="space-y-5">
+      `;
+
+      QUIZ_SONG_QUESTIONS.forEach((item, qIdx) => {
+        html += `<div class="rounded-xl border border-white/10 bg-[#0F171E]/80 p-4 space-y-2.5">
+          <p class="text-sm font-bold text-white">${item.q}</p>
+          <div class="grid grid-cols-1 gap-2 md:grid-cols-2">`;
+
+        item.options.forEach((opt, oIdx) => {
+          const active = songAnswers[qIdx] === opt.vibe;
+          html += `
+            <button type="button" onclick="selectSongAnswer(${qIdx}, '${opt.vibe}')" class="rounded-lg border px-3.5 py-2.5 text-left text-xs sm:text-sm transition ${active ? 'border-[#00A8E1] bg-[#00A8E1]/20 font-semibold text-white' : 'border-white/10 bg-[#1A242F] text-[#CBD5E1] hover:border-[#00A8E1]/60'}">
+              <span class="font-bold text-[#00A8E1] mr-1.5">${letters[oIdx]}.</span> ${opt.label}
+            </button>
+          `;
+        });
+        html += `</div></div>`;
+      });
+
+      html += `</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="calculateSongQuiz()" class="rounded-xl bg-[#00A8E1] px-6 py-3 text-sm font-bold text-[#0F171E] hover:bg-[#38BDF8]">
+            Temukan Lagu Temaku
+          </button>
+          <button type="button" onclick="resetSongQuiz()" class="rounded-xl border border-white/20 bg-[#0F171E] px-5 py-3 text-xs font-semibold text-[#CBD5E1] hover:border-[#00A8E1]">
+            Reset Jawaban
+          </button>
+        </div>
+        <div id="quiz-song-result"></div>
+      `;
+      panel.innerHTML = html;
+    }
+
+    function selectSongAnswer(qIdx, vibe) {
+      songAnswers[qIdx] = vibe;
+      renderSongQuiz();
+    }
+
+    function resetSongQuiz() {
+      songAnswers = {};
+      renderSongQuiz();
+    }
+
+    function calculateSongQuiz() {
+      const counts = { hype: 0, positive: 0, mellow: 0, groovy: 0 };
+      Object.values(songAnswers).forEach(v => {
+        if (counts[v] !== undefined) counts[v] += 1;
+      });
+
+      let topVibe = 'hype';
+      let max = -1;
+      Object.entries(counts).forEach(([k, v]) => {
+        if (v > max) {
+          max = v;
+          topVibe = k;
+        }
+      });
+
+      const res = SONG_RESULTS[topVibe];
+      document.getElementById('quiz-song-result').innerHTML = `
+        <div class="mt-4 rounded-2xl border-2 border-[#00A8E1] bg-gradient-to-br from-[#0F171E] via-[#1A242F] to-[#0F171E] p-6 space-y-4 shadow-xl">
+          <span class="inline-block rounded bg-[#00A8E1]/20 px-3 py-1 text-xs font-bold text-[#38BDF8]">${res.badge}</span>
+          <h4 class="font-display text-2xl font-extrabold text-white">${res.title}</h4>
+          <p class="text-sm leading-relaxed text-[#CBD5E1]">${res.vibe}</p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="openVideoModal({ id: 'quiz-mv', title: '${res.title.replace(/'/g, "\\'")}', category: 'Theme Song MV', url: '${res.mvUrl}' })" class="rounded-xl bg-[#00A8E1] px-5 py-2.5 text-xs font-bold text-[#0F171E] hover:bg-[#38BDF8]">
+              &#9654; Tonton MV
+            </button>
+            <a href="${res.spotifyUrl}" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/20 bg-[#1A242F] px-5 py-2.5 text-xs font-semibold text-white hover:border-[#00A8E1]">
+              Dengarkan di Spotify &#8599;
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // 9. INITIALIZATION
+    // ---------------------------------------------------------------------
+    loadMyList();
+    renderAllSections();
+    setHeroSpotlight('christmas');
+    renderMemberQuiz();
+    renderSongQuiz();
+  </script>
+</body>
+</html>
